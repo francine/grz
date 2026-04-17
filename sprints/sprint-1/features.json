@@ -141,7 +141,7 @@
     "id": "F-008",
     "name": "Schema DB: platform_connections + oauth_token_versions",
     "description": "Implementar tabelas platform_connections (user_id FK, platform enum, status, last_sync_at, scopes, external_account_id) e oauth_token_versions (connection_id FK, version, encrypted_access_token, encrypted_refresh_token, expires_at, created_at, revoked_at). Enum platform. UNIQUE (user_id, platform). Index (user_id, platform). Seguir PRP-02 F-DB-02.",
-    "status": "blocked",
+    "status": "passing",
     "priority": 3,
     "agent": "coder",
     "task": "vibe-code",
@@ -155,13 +155,14 @@
       "FK connection_id em oauth_token_versions",
       "Index (user_id, platform) criado"
     ],
-    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md"
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md",
+    "completed_at": "2026-04-17T20:23:27.196Z"
   },
   {
     "id": "F-009",
     "name": "Schema DB: metric_snapshots + content_ideas + calendar_items",
     "description": "Implementar tabelas metric_snapshots (user_id FK, platform, kind, payload jsonb, captured_at), content_ideas (user_id FK, title, format, theme, hook, urgency, created_at), content_calendar_items (user_id FK, platform, scheduled_at, title, body, status). Index (user_id, platform) em metric_snapshots e (user_id, scheduled_at) em calendar. Seguir PRP-02 F-DB-03.",
-    "status": "blocked",
+    "status": "pending",
     "priority": 3,
     "agent": "coder",
     "task": "vibe-code",
@@ -360,7 +361,7 @@
     "id": "F-019",
     "name": "OAuth Google start + callback + upsert users",
     "description": "Implementar em apps/server rotas GET /api/v1/auth/google/start (gera state aleatorio 32 bytes, cookie grz_oauth_state HttpOnly TTL 10min, redireciona para Google) e GET /api/v1/auth/google/callback (valida state, troca code por tokens, upsert em users com google_sub unique, redireciona /). Rate limit 10/min por IP em /start. Seguir PRP-03 F-AU-01.",
-    "status": "blocked",
+    "status": "pending",
     "priority": 4,
     "agent": "coder",
     "task": "vibe-code",
