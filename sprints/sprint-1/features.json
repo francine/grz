@@ -1,0 +1,855 @@
+[
+  {
+    "id": "F-001",
+    "name": "Raiz do monorepo npm workspaces",
+    "description": "Criar package.json raiz com workspaces apps/* e packages/*, tsconfig.base.json (strict, noUncheckedIndexedAccess, ES2022, ESNext bundler), .gitignore, .nvmrc (Node 20), e scripts raiz (build, typecheck, dev:all, db:migrate, db:push). Seguir PRP-01 F-SC-01.",
+    "status": "pending",
+    "priority": 1,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": [],
+    "tests": [
+      "npm install na raiz instala todas as dependencias sem erro",
+      "tsconfig.base.json com strict e noUncheckedIndexedAccess",
+      "package.json raiz tem workspaces apps/* e packages/*",
+      "scripts build, typecheck, dev:all definidos"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-01-scaffold.md"
+  },
+  {
+    "id": "F-002",
+    "name": "apps/server Hono base + /health",
+    "description": "Criar apps/server com tsup config, src/index.ts exportando app Hono com rota GET /health retornando { ok: true, version, env }. Porta padrao 8080. Loader de env via dotenvx. Seguir PRP-01 F-SC-02.",
+    "status": "pending",
+    "priority": 2,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-001"],
+    "tests": [
+      "npm run dev em apps/server sobe servidor na 8080",
+      "GET /health retorna JSON com ok:true, version e env",
+      "tsup build gera ESM sem erros",
+      "typecheck passa"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-01-scaffold.md"
+  },
+  {
+    "id": "F-003",
+    "name": "apps/web Vite + TanStack Router base",
+    "description": "Criar apps/web com vite.config, React 19, TanStack Router, Tailwind configurado com tokens de grz-ui-guide.md (fundo #080d19). Rota / exibindo 'GRZ'. Porta 5173. Seguir PRP-01 F-SC-03.",
+    "status": "pending",
+    "priority": 2,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-001"],
+    "tests": [
+      "npm run dev em apps/web serve / com fundo #080d19",
+      "TanStack Router setup funcional",
+      "Tailwind aplicado com tokens do grz-ui-guide",
+      "typecheck passa"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-01-scaffold.md"
+  },
+  {
+    "id": "F-004",
+    "name": "packages/db Drizzle setup",
+    "description": "Criar packages/db com drizzle.config.ts (pg), export de db client, diretorio migrations/ vazio, scripts db:push e db:migrate, README minimo. Seguir PRP-01 F-SC-04.",
+    "status": "pending",
+    "priority": 2,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-001"],
+    "tests": [
+      "drizzle.config.ts importa sem erro",
+      "db client exportado com tipo correto",
+      "scripts db:push e db:migrate executam",
+      "typecheck passa"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-01-scaffold.md"
+  },
+  {
+    "id": "F-005",
+    "name": "packages/ui e packages/shared stubs",
+    "description": "Criar packages/ui com Tailwind preset compartilhado em tailwind.preset.ts e export vazio. Criar packages/shared com Zod re-export e alias @workspace/shared. Seguir PRP-01 F-SC-05.",
+    "status": "pending",
+    "priority": 2,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-001"],
+    "tests": [
+      "packages/ui exporta Tailwind preset",
+      "packages/shared importavel como @workspace/shared",
+      "Zod re-exportado em @workspace/shared",
+      "typecheck passa em ambos"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-01-scaffold.md"
+  },
+  {
+    "id": "F-006",
+    "name": "docker-compose + .env + dotenvx",
+    "description": "Criar docker-compose.yml na raiz com postgres:15 (5432) e redis:7 (6379) com volumes nomeados. Criar .env.example documentando DATABASE_URL, REDIS_URL, GOOGLE_OAUTH_CLIENT_ID/SECRET, APP_URL, SERVER_URL, ENC_KEY, SESSION_SECRET, ANTHROPIC_API_KEY. Configurar dotenvx (ver skill enc-encryption). Seguir PRP-01 F-SC-06.",
+    "status": "pending",
+    "priority": 2,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-001"],
+    "tests": [
+      "docker compose up -d sobe postgres e redis com sucesso",
+      ".env.example cobre todas as variaveis listadas",
+      "dotenvx carrega .env sem erro",
+      "volumes nomeados configurados"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-01-scaffold.md"
+  },
+  {
+    "id": "F-007",
+    "name": "Schema DB: users, sessions, consent, audit_logs",
+    "description": "Implementar em packages/db/src/schema.ts as tabelas users (id uuid PK, google_sub unique, email, name, picture_url, created_at, last_login_at, deleted_at), sessions (id, user_id FK, expires_at), consent_records (user_id, version, accepted_at, ip, user_agent), audit_logs (user_id, action enum, details jsonb, created_at). Enum audit_action com todos os valores. FK cascade. Seguir PRP-02 F-DB-01.",
+    "status": "pending",
+    "priority": 3,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-004"],
+    "tests": [
+      "Drizzle schema compila sem erro",
+      "FK user_id com ON DELETE CASCADE em sessions, consent_records, audit_logs",
+      "Enum audit_action inclui consent_given, login, logout, platform_connected/disconnected, data_exported, account_deleted",
+      "Campos google_sub unique em users"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md"
+  },
+  {
+    "id": "F-008",
+    "name": "Schema DB: platform_connections + oauth_token_versions",
+    "description": "Implementar tabelas platform_connections (user_id FK, platform enum, status, last_sync_at, scopes, external_account_id) e oauth_token_versions (connection_id FK, version, encrypted_access_token, encrypted_refresh_token, expires_at, created_at, revoked_at). Enum platform. UNIQUE (user_id, platform). Index (user_id, platform). Seguir PRP-02 F-DB-02.",
+    "status": "pending",
+    "priority": 3,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-004", "F-007"],
+    "tests": [
+      "Enum platform inclui google_business, youtube, google_ads, instagram, meta_ads, whatsapp",
+      "UNIQUE (user_id, platform) em platform_connections",
+      "FK connection_id em oauth_token_versions",
+      "Index (user_id, platform) criado"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md"
+  },
+  {
+    "id": "F-009",
+    "name": "Schema DB: metric_snapshots + content_ideas + calendar_items",
+    "description": "Implementar tabelas metric_snapshots (user_id FK, platform, kind, payload jsonb, captured_at), content_ideas (user_id FK, title, format, theme, hook, urgency, created_at), content_calendar_items (user_id FK, platform, scheduled_at, title, body, status). Index (user_id, platform) em metric_snapshots e (user_id, scheduled_at) em calendar. Seguir PRP-02 F-DB-03.",
+    "status": "pending",
+    "priority": 3,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-004", "F-007"],
+    "tests": [
+      "metric_snapshots aceita payload jsonb",
+      "Index (user_id, platform) em metric_snapshots",
+      "Index (user_id, scheduled_at) em calendar_items",
+      "FK user_id cascade em todas"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md"
+  },
+  {
+    "id": "F-010",
+    "name": "Cripto AES-256-GCM para tokens",
+    "description": "Implementar packages/db/src/crypto.ts com funcoes encrypt(plaintext: string): string e decrypt(ciphertext: string): string. AES-256-GCM, chave via ENC_KEY (32 bytes base64), formato <iv_b64>.<authTag_b64>.<ciphertext_b64>. Chave invalida lanca erro na inicializacao. Seguir PRP-02 F-DB-04.",
+    "status": "pending",
+    "priority": 3,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-004"],
+    "tests": [
+      "encrypt(decrypt(x)) === x (round-trip)",
+      "Chamadas sucessivas de encrypt geram IVs diferentes",
+      "Chave ENC_KEY ausente/invalida lanca erro no import/boot",
+      "Formato de saida contem 3 segmentos separados por ponto"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md"
+  },
+  {
+    "id": "F-011",
+    "name": "Migracoes Drizzle + scripts db:push/db:migrate",
+    "description": "Gerar migracao inicial com todas as tabelas de F-007..F-009, configurar npm scripts db:push (aplica schema direto) e db:migrate (aplica migracoes versionadas) em packages/db. Documentar uso no README. Seguir PRP-02 F-DB-05.",
+    "status": "pending",
+    "priority": 4,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-007", "F-008", "F-009"],
+    "tests": [
+      "npm run db:push aplica schema em Postgres vazio sem erro",
+      "npm run db:migrate aplica migracoes versionadas",
+      "Tentativa de inserir platform_connection sem user_id falha via FK",
+      "ON DELETE CASCADE remove dependentes ao deletar user"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md"
+  },
+  {
+    "id": "F-012",
+    "name": "Seed de demonstracao (demo user + snapshots)",
+    "description": "Criar script db:seed-demo que insere user demo@grz.local, 1 platform_connection por plataforma com status=demo, e metric_snapshots populados a partir das fixtures (reutilizar fixtures de F-031). Seguir PRP-02 F-DB-06.",
+    "status": "pending",
+    "priority": 6,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-011", "F-010", "F-031"],
+    "tests": [
+      "npm run db:seed-demo cria user demo@grz.local",
+      "6 platform_connections criadas com status=demo",
+      "metric_snapshots populados para cada (platform, kind) de fixture",
+      "Segunda execucao e idempotente (upsert)"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md"
+  },
+  {
+    "id": "F-013",
+    "name": "Tokens CSS + Tailwind preset + Inter",
+    "description": "Criar packages/ui/src/tokens.css com todas as variaveis CSS de grz-ui-guide.md (cores semanticas, espacamento, radius). Atualizar packages/ui/tailwind.preset.ts mapeando tokens para classes. Instalar @fontsource-variable/inter e carregar no root. Modo escuro por padrao. Seguir PRP-04 F-SH-01.",
+    "status": "pending",
+    "priority": 3,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-003", "F-005"],
+    "tests": [
+      "tokens.css exporta variaveis --color-bg, --color-surface, --color-text, etc.",
+      "Tailwind preset mapeia classes bg-surface, text-primary, etc.",
+      "Fonte Inter carregada no root da apps/web",
+      "Tema dark por padrao com fundo #080d19"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-04-app-shell.md"
+  },
+  {
+    "id": "F-014",
+    "name": "Componentes base: Button, Card, Input, Badge, Skeleton",
+    "description": "Implementar em packages/ui os componentes Button (variant primary/ghost/danger, size sm/md/lg), Card (padded, slots header/footer), Input + Textarea (props nativos + label), Badge (tone success/warning/info/danger/neutral), Skeleton (pulse animado). Usar CVA + Radix quando aplicavel. Seguir PRP-04 F-SH-02.",
+    "status": "pending",
+    "priority": 4,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-013"],
+    "tests": [
+      "Button renderiza com variantes primary, ghost, danger",
+      "Card aceita slots header e footer",
+      "Badge mostra tones corretos (success=verde, warning=amarelo, etc.)",
+      "Skeleton tem animacao pulse",
+      "Focus ring visivel em botoes e inputs"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-04-app-shell.md"
+  },
+  {
+    "id": "F-015",
+    "name": "DataSourceBadge + EmptyState + Toast + Modal",
+    "description": "Implementar em packages/ui: DataSourceBadge (source live/saved/demo com mapping tone+texto conforme grz-ui-guide), EmptyState (title, description, cta), Toast global via Radix Toast, Modal via Radix Dialog. PROIBIDO usar alert/confirm/prompt. Seguir PRP-04 F-SH-03.",
+    "status": "pending",
+    "priority": 4,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-013"],
+    "tests": [
+      "DataSourceBadge source=live renderiza verde 'Ao vivo'",
+      "DataSourceBadge source=saved com timestamp renderiza amarelo 'Salvo ha Xh'",
+      "DataSourceBadge source=demo renderiza azul 'Demo'",
+      "Toast global exibe mensagens via context",
+      "Modal (Radix Dialog) abre/fecha com animacao"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-04-app-shell.md"
+  },
+  {
+    "id": "F-016",
+    "name": "Sidebar + Topbar + layout _app responsivo",
+    "description": "Implementar Sidebar (logo GRZ, itens de menu, item ativo via TanStack Router, gradiente roxo-ciano) e Topbar (avatar, logout, titulo da pagina) em packages/ui. Criar apps/web/src/routes/_app.tsx com grid [sidebar 240px] [main 1fr], responsivo: <=768px sidebar vira drawer. Seguir PRP-04 F-SH-04.",
+    "status": "pending",
+    "priority": 5,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-014"],
+    "tests": [
+      "Sidebar fixa em desktop com gradiente roxo-ciano",
+      "Em viewport <=768px sidebar colapsa em drawer acionado por botao",
+      "Item ativo da sidebar marcado conforme rota atual",
+      "Topbar mostra avatar e logout",
+      "Grid de layout _app funcional"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-04-app-shell.md"
+  },
+  {
+    "id": "F-017",
+    "name": "Config navigation + 14 rotas stub",
+    "description": "Criar apps/web/src/config/navigation.ts listando os 14 modulos (Dashboard, Radar, Google Meu Negocio, Instagram, YouTube, Trafego Pago, Atendimento IA, WhatsApp, Ideias, Pesquisa Viral, Calendario, Habilidades, Relatorios, Conexoes, Configuracoes). Criar rotas stub em apps/web/src/routes/* renderizando EmptyState com link para /conexoes. Seguir PRP-04 F-SH-05.",
+    "status": "pending",
+    "priority": 5,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-016"],
+    "tests": [
+      "Clicar em cada item da sidebar muda a rota sem reload",
+      "15 rotas disponiveis (/, /radar, /google-meu-negocio, /instagram, /youtube, /trafego-pago, /atendimento-ia, /whatsapp, /ideias, /pesquisa-viral, /calendario, /habilidades, /relatorios, /conexoes, /configuracoes)",
+      "Cada rota stub mostra EmptyState com CTA Conexoes",
+      "navigation.ts exporta array tipado"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-04-app-shell.md"
+  },
+  {
+    "id": "F-018",
+    "name": "Rodape + breadcrumbs",
+    "description": "Adicionar rodape fixo no _app com links para /termos e /privacidade. Implementar breadcrumbs simples no topo de _app baseados na rota atual. Seguir PRP-04 F-SH-06.",
+    "status": "pending",
+    "priority": 6,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-016"],
+    "tests": [
+      "Rodape aparece em todas as paginas autenticadas",
+      "Links Termos e Privacidade navegam para rotas estaticas",
+      "Breadcrumbs refletem rota atual",
+      "Contraste acessivel 4.5:1"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-04-app-shell.md"
+  },
+  {
+    "id": "F-019",
+    "name": "OAuth Google start + callback + upsert users",
+    "description": "Implementar em apps/server rotas GET /api/v1/auth/google/start (gera state aleatorio 32 bytes, cookie grz_oauth_state HttpOnly TTL 10min, redireciona para Google) e GET /api/v1/auth/google/callback (valida state, troca code por tokens, upsert em users com google_sub unique, redireciona /). Rate limit 10/min por IP em /start. Seguir PRP-03 F-AU-01.",
+    "status": "pending",
+    "priority": 4,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-002", "F-007"],
+    "tests": [
+      "GET /auth/google/start redireciona para accounts.google.com com state",
+      "Callback com state invalido retorna 400",
+      "Callback com code valido upsert user e cria linha users",
+      "Rate limit 10/min por IP em /start retorna 429 no 11o request"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-03-auth-lgpd.md"
+  },
+  {
+    "id": "F-020",
+    "name": "Sessao Lucia + middleware requireAuth + /me + logout",
+    "description": "Integrar Lucia em apps/server usando tabela sessions. Criar sessao no callback do OAuth, cookie HttpOnly SameSite=Lax Secure(prod) TTL 30 dias renovavel. Middleware requireAuth em /api/v1/* (exceto /auth/*, /health, /public/*). Rotas GET /api/v1/me (perfil atual) e POST /api/v1/auth/logout (invalida sessao). Seguir PRP-03 F-AU-02.",
+    "status": "pending",
+    "priority": 5,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-019"],
+    "tests": [
+      "Apos callback OAuth, cookie de sessao setado com HttpOnly, SameSite=Lax",
+      "GET /me sem cookie retorna 401",
+      "GET /me com sessao valida retorna perfil",
+      "POST /auth/logout invalida sessao e limpa cookie",
+      "Middleware protege /api/v1/* mas nao /health"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-03-auth-lgpd.md"
+  },
+  {
+    "id": "F-021",
+    "name": "Pagina /login + route guard no frontend",
+    "description": "Criar rota /login em apps/web com botao 'Entrar com Google' que chama /api/v1/auth/google/start, links para /termos e /privacidade. Implementar route guard em _app que redireciona nao autenticados para /login (baseado em GET /me). Seguir PRP-03 F-AU-03.",
+    "status": "pending",
+    "priority": 5,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-020", "F-014"],
+    "tests": [
+      "Acessar / sem login redireciona para /login",
+      "Botao 'Entrar com Google' inicia fluxo OAuth",
+      "Links Termos e Privacidade visiveis",
+      "Apos login, redireciona para / automaticamente"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-03-auth-lgpd.md"
+  },
+  {
+    "id": "F-022",
+    "name": "Fluxo de consentimento LGPD",
+    "description": "Backend: POST /api/v1/consent que registra aceite em consent_records com ip e user_agent e emite audit_log action=consent_given. Frontend: rota /consent com checkbox obrigatoria, ao aceitar chama POST /consent e redireciona /. Guard redireciona novo user (sem consent) para /consent. Seguir PRP-03 F-AU-04.",
+    "status": "pending",
+    "priority": 6,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-020", "F-021"],
+    "tests": [
+      "Primeiro login de user novo abre /consent ate aceite",
+      "POST /consent grava linha em consent_records com versao, ip, user_agent",
+      "audit_log com action=consent_given criado",
+      "Apos aceite redireciona para /"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-03-auth-lgpd.md"
+  },
+  {
+    "id": "F-023",
+    "name": "Exportacao /me/export",
+    "description": "Backend: GET /api/v1/me/export retorna JSON com users, consent_records, platform_connections (sem tokens decifrados), metric_snapshots, content_ideas, calendar_items do usuario. Frontend: botao 'Exportar dados' em /configuracoes/privacidade que faz download do JSON. Seguir PRP-03 F-AU-05.",
+    "status": "pending",
+    "priority": 6,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-020"],
+    "tests": [
+      "GET /me/export retorna JSON com campos users, consent, connections, snapshots, ideas, calendar",
+      "Tokens cifrados nao sao decifrados no export",
+      "Botao Exportar em /configuracoes/privacidade baixa arquivo JSON",
+      "Content-Disposition attachment configurado"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-03-auth-lgpd.md"
+  },
+  {
+    "id": "F-024",
+    "name": "Exclusao de conta com auditoria imutavel",
+    "description": "Backend: DELETE /api/v1/me exige body { confirm: 'DELETE' }, cascata todas as tabelas, escreve audit_log imutavel (append-only) com action=account_deleted. Frontend: botao 'Excluir minha conta' em /configuracoes/privacidade com Modal (Radix Dialog) pedindo digitar DELETE para confirmar. Seguir PRP-03 F-AU-06.",
+    "status": "pending",
+    "priority": 7,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-020", "F-015"],
+    "tests": [
+      "DELETE /me com confirm !== 'DELETE' retorna 400",
+      "DELETE /me bem-sucedido remove user e dependentes (cascade)",
+      "audit_logs mantem linha anonima com action=account_deleted",
+      "Modal de confirmacao usa Radix Dialog (nao confirm nativo)"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-03-auth-lgpd.md"
+  },
+  {
+    "id": "F-025",
+    "name": "Paginas estaticas Termos e Privacidade",
+    "description": "Criar rotas /termos e /privacidade em apps/web com textos-base de LGPD (estaticos). Acessiveis sem login. Linkados no rodape e em /login. Seguir PRP-03 F-AU-07.",
+    "status": "pending",
+    "priority": 6,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-018"],
+    "tests": [
+      "GET /termos acessivel sem autenticacao",
+      "GET /privacidade acessivel sem autenticacao",
+      "Links no rodape funcionam",
+      "Textos cobrem pontos obrigatorios LGPD (finalidade, retencao, direitos)"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-03-auth-lgpd.md"
+  },
+  {
+    "id": "F-026",
+    "name": "TTLMap in-memory com expiracao",
+    "description": "Implementar apps/server/src/data/ttl-map.ts com classe TTLMap<K, V> generica com set(key, value, ttlMs), get(key) (retorna undefined se expirado), delete, clear. TTL por entrada. Testes manuais de expiracao. Seguir PRP-05 F-DF-01.",
+    "status": "pending",
+    "priority": 3,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-002"],
+    "tests": [
+      "set + get dentro do TTL retorna valor",
+      "get apos TTL retorna undefined",
+      "delete remove entrada",
+      "Entradas expiradas nao consomem memoria indefinidamente (lazy cleanup ok)"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-05-data-freshness.md"
+  },
+  {
+    "id": "F-027",
+    "name": "source-resolver pipeline live/cache/saved/demo",
+    "description": "Implementar apps/server/src/data/source-resolver.ts com resolveSource({ userId, platform, kind, fetchLive }): se conexao ativa com token valido chama fetchLive com timeout 10s, se ok grava snapshot e retorna source=live; se falha tenta metric_snapshots (< X dias) e retorna source=saved; senao carrega fixture e retorna source=demo. TTL por (platform, kind) conforme grz-data-freshness: google_business 5min, instagram 10min, youtube 15min, ads 10min, places 1h, whatsapp 2min. Hit de cache retorna internamente source=cache mas badge mantem estado subjacente. Seguir PRP-05 F-DF-02.",
+    "status": "pending",
+    "priority": 5,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-009", "F-026", "F-031"],
+    "tests": [
+      "Sem conexao, retorna source=demo com dados da fixture",
+      "Com conexao ativa e fetchLive ok, retorna source=live e grava snapshot",
+      "Segunda chamada dentro do TTL nao reinvoca fetchLive",
+      "fetchLive com erro cai para saved se existe snapshot, senao demo",
+      "fetchLive com timeout >10s considerado falha"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-05-data-freshness.md"
+  },
+  {
+    "id": "F-028",
+    "name": "Endpoint GET /metrics/:platform/:kind",
+    "description": "Implementar em apps/server rota GET /api/v1/metrics/:platform/:kind que invoca resolveSource e retorna envelope { source, data, capturedAt }. Protegido por requireAuth. Fixture nunca vaza sem source=demo. Seguir PRP-05 F-DF-03.",
+    "status": "pending",
+    "priority": 6,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-027", "F-020"],
+    "tests": [
+      "GET /metrics/instagram/followers retorna envelope { source, data, capturedAt }",
+      "Plataforma invalida retorna 400",
+      "Sem autenticacao retorna 401",
+      "Envelope sempre tem source (live/saved/demo)"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-05-data-freshness.md"
+  },
+  {
+    "id": "F-029",
+    "name": "Canal SSE /events + metric.updated",
+    "description": "Implementar em apps/server rota GET /api/v1/events com streamSSE (Hono), keepalive 30s, protegido por sessao. Broadcast de eventos metric.updated quando snapshot e atualizado com diff em relacao ao anterior. Reconexao automatica do cliente suportada. Seguir PRP-05 F-DF-04.",
+    "status": "pending",
+    "priority": 5,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-002", "F-020"],
+    "tests": [
+      "/events mantem conexao aberta",
+      "Keepalive enviado a cada 30s",
+      "Cliente reconecta apos desconexao",
+      "Evento metric.updated enviado quando snapshot muda",
+      "Requer sessao autenticada"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-05-data-freshness.md"
+  },
+  {
+    "id": "F-030",
+    "name": "Hooks useMetric + useSSE no frontend",
+    "description": "Implementar em apps/web/src/hooks useSSE() com EventSource, reconexao automatica, ring buffer, e useMetric(platform, kind) que usa TanStack Query e invalida via SSE. Proibido polling (setInterval para /metrics). Seguir PRP-05 F-DF-05.",
+    "status": "pending",
+    "priority": 6,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-028", "F-029", "F-014"],
+    "tests": [
+      "useMetric retorna { source, data, capturedAt, isLoading }",
+      "Recebido SSE metric.updated invalida query do TanStack sem refetch http duplo",
+      "useSSE reconecta apos desconexao",
+      "Nenhum setInterval/setTimeout de polling em apps/web"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-05-data-freshness.md"
+  },
+  {
+    "id": "F-031",
+    "name": "Fixtures de demonstracao por plataforma",
+    "description": "Criar em packages/shared/src/demo-fixtures/<platform>/<kind>.ts payloads deterministicos para as 6 plataformas (google_business, instagram, youtube, google_ads, meta_ads, whatsapp) cobrindo as metricas descritas em TASK.md (followers, engajamento, reviews, ROAS, conversoes, etc). Seguir PRP-05 F-DF-06.",
+    "status": "pending",
+    "priority": 4,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-005"],
+    "tests": [
+      "6 plataformas com pelo menos 2 kinds cada (summary, series)",
+      "Payloads deterministicos (mesmo output em chamadas sucessivas)",
+      "Cobertura das metricas descritas em TASK.md (nota, seguidores, ROAS, etc)",
+      "Tipados com Zod schemas exportados"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-05-data-freshness.md"
+  },
+  {
+    "id": "F-032",
+    "name": "OAuthProvider interface + Google providers",
+    "description": "Criar em apps/server/src/providers interface OAuthProvider (authorizationUrl, exchangeCode, refresh, revoke, scopes) e implementacoes dos providers Google: google_business, youtube, google_ads. Ler CLIENT_ID/SECRET de env. Escopos conforme matriz grz-requirements.md. Seguir PRP-06 F-CX-01.",
+    "status": "pending",
+    "priority": 7,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-010", "F-008"],
+    "tests": [
+      "Interface OAuthProvider tipada e exportada",
+      "3 providers Google registrados no registry",
+      "authorizationUrl gera URL com client_id, redirect_uri, scope, state",
+      "exchangeCode faz POST correto no token endpoint",
+      "Escopos conforme matriz"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-06-connections.md"
+  },
+  {
+    "id": "F-033",
+    "name": "Meta providers (instagram + meta_ads)",
+    "description": "Implementar providers OAuth da Meta para instagram (via Facebook Login com Graph API) e meta_ads. Escopos conforme matriz grz-requirements.md. Seguir PRP-06 F-CX-02.",
+    "status": "pending",
+    "priority": 7,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-032"],
+    "tests": [
+      "2 providers Meta registrados (instagram, meta_ads)",
+      "authorizationUrl aponta para www.facebook.com/dialog/oauth",
+      "exchangeCode retorna access_token e long-lived token",
+      "Escopos distintos entre ig e ads conforme matriz"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-06-connections.md"
+  },
+  {
+    "id": "F-034",
+    "name": "Endpoints connect/callback/list/delete/reconnect",
+    "description": "Implementar em apps/server: GET /api/v1/connections (lista conexoes do user com status e last_sync_at), GET /api/v1/connections/:platform/start (gera state, redireciona), GET /api/v1/connections/:platform/callback (troca code, cifra tokens via crypto, persiste em oauth_token_versions, audit_log platform_connected, redireciona /conexoes?ok=1), DELETE /api/v1/connections/:platform (revoga no provider, marca status=disconnected, audit_log), POST /api/v1/connections/:platform/reconnect. Nenhum endpoint retorna token em claro. Seguir PRP-06 F-CX-03.",
+    "status": "pending",
+    "priority": 8,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-032", "F-033", "F-020"],
+    "tests": [
+      "GET /connections retorna 6 plataformas com status",
+      "Fluxo OAuth google_business persiste linha cifrada em oauth_token_versions",
+      "DELETE /connections/google_business marca disconnected e revoga no provider",
+      "Nenhum endpoint vaza access_token ou refresh_token em texto claro",
+      "audit_log grava platform_connected/disconnected"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-06-connections.md"
+  },
+  {
+    "id": "F-035",
+    "name": "TokenRefresher + getValidToken + backoff",
+    "description": "Implementar apps/server/src/providers/refresher.ts com TokenRefresher e getValidToken(connectionId): quando expires_at - now < 5min aciona refresh. Backoff em falhas: 1min -> 5min -> 15min -> status=refresh_failed. Cada refresh grava nova linha em oauth_token_versions (nunca update). Seguir PRP-06 F-CX-04.",
+    "status": "pending",
+    "priority": 8,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-032"],
+    "tests": [
+      "Token proximo do vencimento (<5min) gera refresh automatico",
+      "Refresh bem-sucedido insere nova linha em oauth_token_versions",
+      "Falha aplica backoff 1/5/15min",
+      "3 falhas consecutivas marcam status=refresh_failed",
+      "getValidToken nunca retorna token expirado"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-06-connections.md"
+  },
+  {
+    "id": "F-036",
+    "name": "WhatsApp manual provider + endpoint",
+    "description": "Implementar ManualCredentialsProvider que aceita { baseUrl, apiKey, instanceName } (Evolution API). Endpoint POST /api/v1/connections/whatsapp valida credenciais com ping na Evolution, cifra e persiste via oauth_token_versions (apikey cifrada como access_token), cria platform_connection com status=connected. Seguir PRP-06 F-CX-05.",
+    "status": "pending",
+    "priority": 7,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-010", "F-008"],
+    "tests": [
+      "POST /connections/whatsapp com credenciais validas persiste cifrado",
+      "POST com credenciais invalidas (ping falha) retorna 400 e nao persiste",
+      "apikey armazenada cifrada via AES-256-GCM",
+      "platform_connection criada com status=connected"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-06-connections.md"
+  },
+  {
+    "id": "F-037",
+    "name": "Pagina /conexoes com cards + modais + toasts",
+    "description": "Implementar rota /conexoes em apps/web com grid responsivo de ConnectionCard (uma por plataforma). Estados: disconnected (CTA Conectar), connected (badge verde + Desconectar + Reconectar + DataSourceBadge do last_sync), refresh_failed (badge vermelho + Reconectar), demo (badge azul). Modal Radix Dialog para WhatsApp pedindo os 3 campos (baseUrl, apiKey, instanceName). Toast de sucesso/erro ao retornar com ?ok=1 ou ?error=. Seguir PRP-06 F-CX-06.",
+    "status": "pending",
+    "priority": 9,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-034", "F-036", "F-017", "F-015"],
+    "tests": [
+      "Grid com 6 ConnectionCards (uma por plataforma)",
+      "Clicar Conectar em Google Business abre fluxo OAuth",
+      "Modal WhatsApp (Radix Dialog, nao confirm nativo) abre com 3 campos",
+      "Toast de sucesso ao voltar com ?ok=1",
+      "DataSourceBadge mostra last_sync_at correto",
+      "Responsivo em <=768px (coluna unica)"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-06-connections.md"
+  },
+  {
+    "id": "F-038",
+    "name": "Endpoint /metrics/:platform/summary",
+    "description": "Implementar em apps/server rota GET /api/v1/metrics/:platform/summary que retorna envelope com metricas-resumo agregadas dos ultimos 30d por plataforma conforme tabela do PRP-07 (google_business: nota, reviews, visualizacoes; instagram: seguidores, engajamento, alcance; etc). Usa resolveSource. Seguir PRP-07 F-DG-01.",
+    "status": "pending",
+    "priority": 9,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-027"],
+    "tests": [
+      "GET /metrics/instagram/summary retorna { source, data: { followers, engajamento, alcance }, capturedAt }",
+      "6 plataformas suportadas (ou 404 para desconhecida)",
+      "Envelope com DataSourceBadge-friendly",
+      "Em modo demo retorna source=demo com dados da fixture"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-07-dashboard-geral.md"
+  },
+  {
+    "id": "F-039",
+    "name": "Endpoint /dashboard/aggregate",
+    "description": "Implementar em apps/server rota GET /api/v1/dashboard/aggregate que retorna envelope com serie temporal agregada de alcance/engajamento somado das ultimas 4 semanas cruzando todas as plataformas conectadas do usuario. Seguir PRP-07 F-DG-02.",
+    "status": "pending",
+    "priority": 9,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-027"],
+    "tests": [
+      "GET /dashboard/aggregate retorna envelope com >=4 pontos semanais",
+      "Soma metricas de todas as plataformas com status=connected ou demo",
+      "Protegido por requireAuth",
+      "Em modo demo global retorna series das fixtures"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-07-dashboard-geral.md"
+  },
+  {
+    "id": "F-040",
+    "name": "Rota / com header de boas-vindas + grid de cards",
+    "description": "Implementar rota / (autenticada) em apps/web: header de boas-vindas com nome do user e status agregado ('X de 6 plataformas conectadas'), grid responsivo de 6 cards (um por plataforma) consumindo /metrics/:platform/summary via useMetric. Cada card mostra 2-3 numeros principais, mini sparkline de 7 dias, DataSourceBadge. Em plataforma desconectada card exibe estado Empty com CTA Conectar -> /conexoes. Banner de demo se todas as 6 estao em demo. Skeleton enquanto carrega, retry em erro. Seguir PRP-07 F-DG-03.",
+    "status": "pending",
+    "priority": 10,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-038", "F-034", "F-017", "F-030"],
+    "tests": [
+      "Apos login, / mostra header com 'X de 6 plataformas conectadas'",
+      "6 cards renderizados (um por plataforma)",
+      "Card sem conexao mostra EmptyState com CTA Conexoes",
+      "Banner de demonstracao aparece se todas em demo",
+      "Skeleton durante loading; erro apos timeout >10s mostra Tentar novamente",
+      "Responsivo: cards em coluna unica <=768px"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-07-dashboard-geral.md"
+  },
+  {
+    "id": "F-041",
+    "name": "Grafico de evolucao agregada (Recharts)",
+    "description": "Adicionar na rota / secao com grafico de linha (Recharts) consumindo /dashboard/aggregate. Mostra evolucao de alcance/engajamento agregado das ultimas 4 semanas. DataSourceBadge no canto. Cores da paleta GRZ. Seguir PRP-07 F-DG-04.",
+    "status": "pending",
+    "priority": 10,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-039", "F-040"],
+    "tests": [
+      "Grafico Recharts renderiza com >=4 pontos",
+      "Cores conforme paleta GRZ (roxo-ciano)",
+      "Tooltip mostra valores por semana",
+      "Grafico redimensiona em viewport mobile"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-07-dashboard-geral.md"
+  },
+  {
+    "id": "F-042",
+    "name": "Secao de sugestoes de conteudo (fixture)",
+    "description": "Adicionar na rota / secao com top 3 ideias priorizadas consumidas de GET /api/v1/ideas/top (implementar endpoint que retorna fixture estatica nesta wave). Cada ideia mostra formato, tema, hook, urgencia. Seguir PRP-07 F-DG-05.",
+    "status": "pending",
+    "priority": 10,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-040"],
+    "tests": [
+      "GET /api/v1/ideas/top retorna array com 3 ideias",
+      "Cada ideia tem formato, tema, hook, urgencia",
+      "Secao renderiza no dashboard com cards estilizados",
+      "DataSourceBadge=demo visivel"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-07-dashboard-geral.md"
+  },
+  {
+    "id": "F-043",
+    "name": "SSE: atualizacao granular de cards no dashboard",
+    "description": "Integrar useSSE em rota / para escutar eventos metric.updated e atualizar apenas o card da plataforma afetada sem re-render geral nem refetch HTTP extra. Seguir PRP-07 F-DG-06.",
+    "status": "pending",
+    "priority": 11,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-040", "F-030"],
+    "tests": [
+      "Recebido metric.updated para instagram, apenas o card do Instagram re-renderiza",
+      "Numero do card atualiza sem refetch HTTP de /metrics/:platform/summary",
+      "Outros cards permanecem intactos",
+      "Nenhum polling em apps/web"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-07-dashboard-geral.md"
+  },
+  {
+    "id": "F-044",
+    "name": "Radar: endpoints /radar/search + /radar/place/:id",
+    "description": "Implementar em apps/server rotas GET /api/v1/radar/search?q=&location= (proxy Google Places Text Search) e GET /api/v1/radar/place/:placeId (Places Details: nome, endereco, telefone, site, nota, reviews, horarios, fotos, geometry). Rate limit 30 req/min por user. Cache 15min via TTLMap. Sem API_KEY_GOOGLE_PLACES retorna source=demo com fixture. Seguir PRP-08 F-RD-01.",
+    "status": "pending",
+    "priority": 8,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-020", "F-026"],
+    "tests": [
+      "GET /radar/search?q=Pizzaria retorna lista com >=1 resultado",
+      "GET /radar/place/:id retorna detalhes completos",
+      "Sem API_KEY_GOOGLE_PLACES retorna source=demo",
+      "31a req em 1 min retorna 429",
+      "Cache TTL 15min: 2a chamada identica nao chama Google"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-08-radar-presenca.md"
+  },
+  {
+    "id": "F-045",
+    "name": "Radar: endpoint /radar/place/:id/competitors",
+    "description": "Implementar em apps/server rota GET /api/v1/radar/place/:placeId/competitors?radius=<m> usando Nearby Search API, filtrando mesma categoria, excluindo o proprio placeId, ordenado por rating desc. Top 5 resultados. Cache via TTLMap. Seguir PRP-08 F-RD-02.",
+    "status": "pending",
+    "priority": 8,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-044"],
+    "tests": [
+      "GET /radar/place/:id/competitors retorna <=5 negocios",
+      "Proprio placeId nao aparece na lista",
+      "Resultados ordenados por rating desc",
+      "Mesma categoria do place original",
+      "Sem API key retorna fixture"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-08-radar-presenca.md"
+  },
+  {
+    "id": "F-046",
+    "name": "Radar: calculo de completude do perfil",
+    "description": "Implementar apps/server/src/radar/completeness.ts com funcao completeness(place) retornando score 0-100 com pesos: Nome(5), Endereco(10), Telefone(10), Site(10), Categoria(5), Horario(15), Fotos>=3(15), Reviews>=10(15), Descricao(15). Documentar formula no header do arquivo. Seguir PRP-08 F-RD-03.",
+    "status": "pending",
+    "priority": 8,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-044"],
+    "tests": [
+      "Negocio completo score=100",
+      "Sem telefone subtrai 10 (score=90)",
+      "Sem horario subtrai 15",
+      "Fotos <3 ou reviews <10 nao pontuam seus respectivos blocos",
+      "Formula documentada em comentario no arquivo"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-08-radar-presenca.md"
+  },
+  {
+    "id": "F-047",
+    "name": "Radar: pagina /radar com busca + lista",
+    "description": "Implementar rota /radar em apps/web com campo de busca no topo (placeholder 'Ex: Clinica Sorriso Curitiba'), em submit chama /radar/search e exibe lista de resultados (cards com nome, endereco, nota, total reviews). Estado vazio com EmptyState e exemplos clicaveis. Seguir PRP-08 F-RD-04.",
+    "status": "pending",
+    "priority": 9,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-044", "F-017"],
+    "tests": [
+      "Campo de busca aceita input e submit",
+      "Submit chama /radar/search e mostra loading",
+      "Resultados renderizam como cards com nome, endereco, nota, reviews",
+      "Estado vazio mostra EmptyState com exemplos clicaveis",
+      "Erro de rede mostra toast e botao Tentar novamente"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-08-radar-presenca.md"
+  },
+  {
+    "id": "F-048",
+    "name": "Radar: PlaceDetail com mapa + CompletenessMeter",
+    "description": "Implementar em apps/web componente PlaceDetail (ativado ao clicar em resultado): header com nome, categoria, nota grande, total reviews; CompletenessMeter com barra circular + lista de itens faltantes; mapa com react-leaflet mostrando pin na geometry; DataSourceBadge em cada secao. Responsivo: detalhe e mapa empilhados em mobile. Seguir PRP-08 F-RD-05.",
+    "status": "pending",
+    "priority": 10,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-047", "F-045", "F-046"],
+    "tests": [
+      "PlaceDetail mostra nome, categoria, nota, reviews",
+      "CompletenessMeter renderiza barra circular com score 0-100",
+      "Itens faltantes listados (ex: 'Adicione telefone')",
+      "Mapa com pin na coordenada correta (leaflet)",
+      "Responsivo <=768px empilha detalhe e mapa",
+      "DataSourceBadge visivel por secao"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-08-radar-presenca.md"
+  },
+  {
+    "id": "F-049",
+    "name": "Radar: card de concorrentes + fixture demo",
+    "description": "Adicionar em PlaceDetail card 'Concorrentes proximos' consumindo /radar/place/:id/competitors, listando top 5 por rating no raio de 2km, com nota comparada ao place atual. Fixture demo de negocios ficticios para modo sem API key. Seguir PRP-08 F-RD-06.",
+    "status": "pending",
+    "priority": 10,
+    "agent": "coder",
+    "task": "vibe-code",
+    "dependencies": ["F-048", "F-045"],
+    "tests": [
+      "Card mostra ate 5 concorrentes por rating",
+      "Nota comparada (ex: '+0.3 acima', '-0.5 abaixo')",
+      "Raio de 2km respeitado",
+      "Sem API key exibe fixture com badge demo",
+      "Proprio place nunca aparece na lista"
+    ],
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-08-radar-presenca.md"
+  }
+]
