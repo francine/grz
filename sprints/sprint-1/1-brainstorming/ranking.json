@@ -1,0 +1,218 @@
+[
+  {
+    "id": "D-001",
+    "type": "infrastructure",
+    "description": "Scaffold do projeto: stack setup (monorepo ou repo único, framework frontend React+Vite ou Next.js, backend Node+Hono, banco de dados cloud gerenciado, CI/CD básico)",
+    "score": 10,
+    "justification": "Bloqueia absolutamente tudo. Sem estrutura de projeto nenhuma feature pode ser desenvolvida.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-002",
+    "type": "feature",
+    "description": "Autenticação Google OAuth 2.0 exclusiva: login social, criação automática de perfil no primeiro acesso, proteção de rotas, renovação automática de sessão",
+    "score": 10,
+    "justification": "Gate de entrada do produto. Toda rota é protegida. Sem autenticação nenhum módulo pode ser acessado.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-003",
+    "type": "infrastructure",
+    "description": "Schema do banco de dados com isolamento multi-tenant: user_id como FK em todas as tabelas de métricas, tokens e configurações. Armazenamento seguro e criptografado de tokens OAuth externos.",
+    "score": 9,
+    "justification": "Requisito de segurança e LGPD que não pode ser retrofitted depois. Isolamento em nível de banco, não só aplicação.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-004",
+    "type": "feature",
+    "description": "Máquina de estado de dados por plataforma: Ao vivo (badge verde) → Cache in-memory (transparente) → Salvo/snapshot no banco (badge amarelo + data) → Demonstração (banner + dados fictícios sinalizados)",
+    "score": 9,
+    "justification": "Padrão transversal definido no TASK.md como regra fundamental. Todos os módulos de plataforma dependem desta abstração.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-005",
+    "type": "feature",
+    "description": "Modo Demonstração completo: dados fictícios para todos os 14 módulos, claramente sinalizados, sem necessidade de nenhuma conta conectada. Permite exploração do produto antes do onboarding.",
+    "score": 9,
+    "justification": "Alto impacto em conversão de novos usuários. Requisito explícito do TASK.md. Permite que qualquer agente de implementação desenvolva UI sem depender de tokens reais.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-006",
+    "type": "feature",
+    "description": "Conexões Externas: central de integração OAuth por plataforma. Mostra status (conectado/desconectado), data do último sync, permite conectar/reconectar/desconectar cada plataforma.",
+    "score": 9,
+    "justification": "Pré-requisito de todas as integrações reais. Sem este módulo o usuário não consegue autorizar nenhuma plataforma.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-007",
+    "type": "compliance",
+    "description": "LGPD compliance: consentimento explícito no primeiro login, Termos de Uso e Política de Privacidade acessíveis, exportação de dados do usuário, exclusão de conta com limpeza completa no banco.",
+    "score": 8,
+    "justification": "Requisito legal obrigatório. A plataforma lida com dados pessoais. Ausência pode gerar responsabilidade legal.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-008",
+    "type": "infrastructure",
+    "description": "Design system e layout shell: fundo #080d19, sidebar fixa com gradiente roxo-ciano, cards com bordas sutis, tipografia Inter, tokens CSS de cores e espaçamento, responsividade mobile.",
+    "score": 8,
+    "justification": "Todos os módulos de UI dependem desta base visual. Design deve ser idêntico ao protótipo.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-009",
+    "type": "feature",
+    "description": "Dashboard Geral: tela inicial pós-login com visão consolidada de todas as plataformas conectadas — principais indicadores por canal, gráficos de evolução, audiência agregada, sugestões de conteúdo.",
+    "score": 8,
+    "justification": "Primeira tela que o usuário vê após login. Define a percepção de valor do produto.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-010",
+    "type": "feature",
+    "description": "Radar de Presença: busca qualquer negócio pelo nome via Google Places/Maps API. Exibe nota, avaliações, completude do perfil, posicionamento geográfico, análise de concorrentes. Dados públicos, não requer conta conectada.",
+    "score": 8,
+    "justification": "Feature de alto impacto para aquisição — gera valor antes de qualquer conta ser conectada. Inspirado no GBP Check (concorrente direto).",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-011",
+    "type": "feature",
+    "description": "Gestão de tokens OAuth multi-plataforma: refresh automático, detecção de expiração, revogação, re-autenticação silenciosa. Transversal a todas as integrações.",
+    "score": 7,
+    "justification": "Sem refresh automático, tokens expiram e integrações quebram silenciosamente em produção. Impacto alto na confiabilidade.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-012",
+    "type": "feature",
+    "description": "Módulo Google Meu Negócio: painel com métricas do Google Business Profile — visibilidade, interações, avaliações recentes, posts, recomendações, resposta a avaliações diretamente na plataforma.",
+    "score": 7,
+    "justification": "Módulo central do produto, diretamente inspirado no concorrente GBP Check. Usa Google Business Profile API.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-013",
+    "type": "feature",
+    "description": "Módulo Instagram: análise profunda via Instagram Graph API — seguidores, alcance, engajamento, salvamentos, desempenho por formato (Reels/Carrosséis/Imagens), melhores horários, performance por hashtag, dados demográficos.",
+    "score": 7,
+    "justification": "Plataforma de maior volume no nicho do usuário típico (profissional liberal, agência). Alta relevância imediata.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-014",
+    "type": "feature",
+    "description": "Módulo YouTube: análise via YouTube Data API + YouTube Analytics API — inscritos, visualizações, watch time, CTR, retenção, Vídeos Longos vs Shorts, top/bottom vídeos, dados de audiência.",
+    "score": 7,
+    "justification": "Segunda maior plataforma no nicho. APIs bem documentadas, rate limits manejáveis.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-015",
+    "type": "feature",
+    "description": "Módulo Tráfego Pago: painel unificado de Google Ads e Meta Marketing API — investimento, ROAS, conversões, CPA, CTR, CPC por campanha. Visão lado a lado das duas plataformas.",
+    "score": 7,
+    "justification": "Alto valor para agências e profissionais com budget em mídia paga. Duas APIs com autenticações distintas.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-016",
+    "type": "feature",
+    "description": "Responsividade mobile: layout adaptativo em todos os módulos — sidebar colapsável, cards em coluna única, gráficos redimensionáveis, touch-friendly.",
+    "score": 7,
+    "justification": "Requisito explícito do TASK.md. Deve ser implementado junto com cada módulo de UI, não como afterthought.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-017",
+    "type": "feature",
+    "description": "Gerador de Ideias: motor de geração de conteúdo com IA — analisa métricas do usuário, sugere ideias ranqueadas por potencial viral com formato, tema, hook e urgência. Integração com API de LLM.",
+    "score": 6,
+    "justification": "Diferencial competitivo do produto. Depende das integrações de plataforma para análise de métricas. Complexidade de integração LLM.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-018",
+    "type": "feature",
+    "description": "Calendário de Conteúdo: grade semanal por plataforma, CRUD de agendamentos, integração com ideias geradas, persistência entre sessões e dispositivos.",
+    "score": 6,
+    "justification": "Complemento natural do Gerador de Ideias. Cria hábito de uso recorrente na plataforma.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-019",
+    "type": "feature",
+    "description": "Módulo Atendimento IA: métricas do funil de atendimento — chamadas recebidas, atendidas por IA, leads qualificados, conversões, abandonos, conversas recentes com status e tempo de resposta.",
+    "score": 6,
+    "justification": "Requer integração com sistema de IA de atendimento externo. Complexidade moderada, valor alto para profissionais com atendimento ao cliente.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-020",
+    "type": "infrastructure",
+    "description": "SSE / realtime updates: push de atualizações de dados ao vivo para o frontend sem polling. Usa Hono SSE (já na stack do projeto agentic-workflow).",
+    "score": 6,
+    "justification": "Melhora significativa na UX para dados ao vivo. Proibido polling pelo CLAUDE.md. SSE é o padrão correto.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-021",
+    "type": "feature",
+    "description": "Módulo WhatsApp Bot: painel via Evolution API ou Z-API — volume de conversas, leads capturados, agendamentos, taxa de conversão, tempo de resposta, status do bot em tempo real.",
+    "score": 5,
+    "justification": "API não-oficial (não é Meta Graph API). Requer instância própria ou serviço terceiro. Complexidade e risco operacional altos.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-022",
+    "type": "feature",
+    "description": "Pesquisa Viral: monitoramento de conteúdos virais no nicho do usuário em TikTok, Instagram, YouTube e Twitter/X. Transforma tendências em sugestões de Shorts e Reels.",
+    "score": 5,
+    "justification": "APIs do TikTok e Twitter/X têm acesso muito restrito para developers. Viabilidade técnica deve ser validada antes de comprometer recursos.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-023",
+    "type": "feature",
+    "description": "Sistema de Habilidades: gerenciador de automações recorrentes por usuário — criação, pausa, remoção de tarefas periódicas (ex: monitorar Instagram a cada 15 dias). Requer job scheduler no backend (BullMQ ou similar).",
+    "score": 5,
+    "justification": "Infraestrutura complexa de job scheduling. Útil para retenção mas não crítico para MVP. Deve vir após módulos de dados estarem estáveis.",
+    "sprint": 1,
+    "implemented": false
+  },
+  {
+    "id": "D-024",
+    "type": "feature",
+    "description": "Relatórios PDF: exportação de resumos executivos mensais por plataforma e relatório completo com identidade visual do GRZ. Geração server-side com Puppeteer ou biblioteca equivalente.",
+    "score": 4,
+    "justification": "Útil mas não bloqueia uso do produto. Puppeteer em ambiente cloud (serverless) tem complexidade de deploy. Candidato a sprint 2+.",
+    "sprint": 1,
+    "implemented": false
+  }
+]
