@@ -10,6 +10,13 @@ import {
   index,
 } from "drizzle-orm/pg-core";
 
+export const calendarItemStatusEnum = pgEnum("calendar_item_status", [
+  "draft",
+  "scheduled",
+  "published",
+  "cancelled",
+]);
+
 export const platformEnum = pgEnum("platform", [
   "google_business",
   "youtube",
@@ -108,3 +115,52 @@ export const oauthTokenVersions = pgTable("oauth_token_versions", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   revokedAt: timestamp("revoked_at", { withTimezone: true }),
 });
+
+export const metricSnapshots = pgTable(
+  "metric_snapshots",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    platform: platformEnum("platform").notNull(),
+    kind: text("kind").notNull(),
+    payload: jsonb("payload").notNull(),
+    capturedAt: timestamp("captured_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("idx_metric_snapshots_user_platform").on(t.userId, t.platform),
+  ]
+);
+
+export const contentIdeas = pgTable("content_ideas", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  format: text("format").notNull(),
+  theme: text("theme").notNull(),
+  hook: text("hook").notNull(),
+  urgency: text("urgency").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const contentCalendarItems = pgTable(
+  "content_calendar_items",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    platform: platformEnum("platform").notNull(),
+    scheduledAt: timestamp("scheduled_at", { withTimezone: true }).notNull(),
+    title: text("title").notNull(),
+    body: text("body"),
+    status: calendarItemStatusEnum("status").notNull().default("draft"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("idx_calendar_items_user_scheduled_at").on(t.userId, t.scheduledAt),
+  ]
+);

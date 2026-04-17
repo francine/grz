@@ -162,7 +162,7 @@
     "id": "F-009",
     "name": "Schema DB: metric_snapshots + content_ideas + calendar_items",
     "description": "Implementar tabelas metric_snapshots (user_id FK, platform, kind, payload jsonb, captured_at), content_ideas (user_id FK, title, format, theme, hook, urgency, created_at), content_calendar_items (user_id FK, platform, scheduled_at, title, body, status). Index (user_id, platform) em metric_snapshots e (user_id, scheduled_at) em calendar. Seguir PRP-02 F-DB-03.",
-    "status": "pending",
+    "status": "passing",
     "priority": 3,
     "agent": "coder",
     "task": "vibe-code",
@@ -176,7 +176,8 @@
       "Index (user_id, scheduled_at) em calendar_items",
       "FK user_id cascade em todas"
     ],
-    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md"
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md",
+    "completed_at": "2026-04-17T20:25:00Z"
   },
   {
     "id": "F-010",
