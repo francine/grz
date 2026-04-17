@@ -1,3 +1,5 @@
+import "@fontsource-variable/inter";
+import "@workspace/ui/tokens.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
