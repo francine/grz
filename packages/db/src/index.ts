@@ -22,3 +22,4 @@ export function getDb(): Db {
 }
 
 export { createDb };
+export { encrypt, decrypt } from "./crypto.js";
