@@ -41,7 +41,7 @@
     "id": "F-003",
     "name": "apps/web Vite + TanStack Router base",
     "description": "Criar apps/web com vite.config, React 19, TanStack Router, Tailwind configurado com tokens de grz-ui-guide.md (fundo #080d19). Rota / exibindo 'GRZ'. Porta 5173. Seguir PRP-01 F-SC-03.",
-    "status": "pending",
+    "status": "passing",
     "priority": 2,
     "agent": "coder",
     "task": "vibe-code",
@@ -54,7 +54,8 @@
       "Tailwind aplicado com tokens do grz-ui-guide",
       "typecheck passa"
     ],
-    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-01-scaffold.md"
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-01-scaffold.md",
+    "completed_at": "2026-04-17T22:00:00Z"
   },
   {
     "id": "F-004",
@@ -493,7 +494,7 @@
     "id": "F-026",
     "name": "TTLMap in-memory com expiracao",
     "description": "Implementar apps/server/src/data/ttl-map.ts com classe TTLMap<K, V> generica com set(key, value, ttlMs), get(key) (retorna undefined se expirado), delete, clear. TTL por entrada. Testes manuais de expiracao. Seguir PRP-05 F-DF-01.",
-    "status": "blocked",
+    "status": "pending",
     "priority": 3,
     "agent": "coder",
     "task": "vibe-code",
