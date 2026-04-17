@@ -5,7 +5,26 @@ import {
   timestamp,
   uuid,
   jsonb,
+  integer,
+  unique,
+  index,
 } from "drizzle-orm/pg-core";
+
+export const platformEnum = pgEnum("platform", [
+  "google_business",
+  "youtube",
+  "google_ads",
+  "instagram",
+  "meta_ads",
+  "whatsapp",
+]);
+
+export const connectionStatusEnum = pgEnum("connection_status", [
+  "active",
+  "expired",
+  "disconnected",
+  "demo",
+]);
 
 export const auditActionEnum = pgEnum("audit_action", [
   "consent_given",
@@ -55,4 +74,37 @@ export const auditLogs = pgTable("audit_logs", {
   action: auditActionEnum("action").notNull(),
   details: jsonb("details"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const platformConnections = pgTable(
+  "platform_connections",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    platform: platformEnum("platform").notNull(),
+    status: connectionStatusEnum("status").notNull().default("active"),
+    lastSyncAt: timestamp("last_sync_at", { withTimezone: true }),
+    scopes: text("scopes").array(),
+    externalAccountId: text("external_account_id"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    unique("uq_user_platform").on(t.userId, t.platform),
+    index("idx_platform_connections_user_platform").on(t.userId, t.platform),
+  ]
+);
+
+export const oauthTokenVersions = pgTable("oauth_token_versions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  connectionId: uuid("connection_id")
+    .notNull()
+    .references(() => platformConnections.id, { onDelete: "cascade" }),
+  version: integer("version").notNull(),
+  encryptedAccessToken: text("encrypted_access_token").notNull(),
+  encryptedRefreshToken: text("encrypted_refresh_token"),
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  revokedAt: timestamp("revoked_at", { withTimezone: true }),
 });
