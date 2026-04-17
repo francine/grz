@@ -121,7 +121,7 @@
     "id": "F-007",
     "name": "Schema DB: users, sessions, consent, audit_logs",
     "description": "Implementar em packages/db/src/schema.ts as tabelas users (id uuid PK, google_sub unique, email, name, picture_url, created_at, last_login_at, deleted_at), sessions (id, user_id FK, expires_at), consent_records (user_id, version, accepted_at, ip, user_agent), audit_logs (user_id, action enum, details jsonb, created_at). Enum audit_action com todos os valores. FK cascade. Seguir PRP-02 F-DB-01.",
-    "status": "pending",
+    "status": "passing",
     "priority": 3,
     "agent": "coder",
     "task": "vibe-code",
@@ -134,7 +134,8 @@
       "Enum audit_action inclui consent_given, login, logout, platform_connected/disconnected, data_exported, account_deleted",
       "Campos google_sub unique em users"
     ],
-    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md"
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-02-db-schema.md",
+    "completed_at": "2026-04-17T21:00:00Z"
   },
   {
     "id": "F-008",
