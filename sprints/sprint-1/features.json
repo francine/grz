@@ -245,7 +245,7 @@
     "id": "F-013",
     "name": "Tokens CSS + Tailwind preset + Inter",
     "description": "Criar packages/ui/src/tokens.css com todas as variaveis CSS de grz-ui-guide.md (cores semanticas, espacamento, radius). Atualizar packages/ui/tailwind.preset.ts mapeando tokens para classes. Instalar @fontsource-variable/inter e carregar no root. Modo escuro por padrao. Seguir PRP-04 F-SH-01.",
-    "status": "pending",
+    "status": "passing",
     "priority": 3,
     "agent": "coder",
     "task": "vibe-code",
@@ -259,13 +259,14 @@
       "Fonte Inter carregada no root da apps/web",
       "Tema dark por padrao com fundo #080d19"
     ],
-    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-04-app-shell.md"
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-04-app-shell.md",
+    "completed_at": "2026-04-17T21:30:00Z"
   },
   {
     "id": "F-014",
     "name": "Componentes base: Button, Card, Input, Badge, Skeleton",
     "description": "Implementar em packages/ui os componentes Button (variant primary/ghost/danger, size sm/md/lg), Card (padded, slots header/footer), Input + Textarea (props nativos + label), Badge (tone success/warning/info/danger/neutral), Skeleton (pulse animado). Usar CVA + Radix quando aplicavel. Seguir PRP-04 F-SH-02.",
-    "status": "blocked",
+    "status": "pending",
     "priority": 4,
     "agent": "coder",
     "task": "vibe-code",
@@ -623,7 +624,7 @@
     "id": "F-032",
     "name": "OAuthProvider interface + Google providers",
     "description": "Criar em apps/server/src/providers interface OAuthProvider (authorizationUrl, exchangeCode, refresh, revoke, scopes) e implementacoes dos providers Google: google_business, youtube, google_ads. Ler CLIENT_ID/SECRET de env. Escopos conforme matriz grz-requirements.md. Seguir PRP-06 F-CX-01.",
-    "status": "blocked",
+    "status": "pending",
     "priority": 7,
     "agent": "coder",
     "task": "vibe-code",
@@ -705,7 +706,7 @@
     "id": "F-036",
     "name": "WhatsApp manual provider + endpoint",
     "description": "Implementar ManualCredentialsProvider que aceita { baseUrl, apiKey, instanceName } (Evolution API). Endpoint POST /api/v1/connections/whatsapp valida credenciais com ping na Evolution, cifra e persiste via oauth_token_versions (apikey cifrada como access_token), cria platform_connection com status=connected. Seguir PRP-06 F-CX-05.",
-    "status": "blocked",
+    "status": "pending",
     "priority": 7,
     "agent": "coder",
     "task": "vibe-code",
