@@ -81,7 +81,7 @@
     "id": "F-005",
     "name": "packages/ui e packages/shared stubs",
     "description": "Criar packages/ui com Tailwind preset compartilhado em tailwind.preset.ts e export vazio. Criar packages/shared com Zod re-export e alias @workspace/shared. Seguir PRP-01 F-SC-05.",
-    "status": "pending",
+    "status": "passing",
     "priority": 2,
     "agent": "coder",
     "task": "vibe-code",
@@ -94,7 +94,8 @@
       "Zod re-exportado em @workspace/shared",
       "typecheck passa em ambos"
     ],
-    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-01-scaffold.md"
+    "prp_path": "/Users/cininhasc/Dev/KeepCoding/agentic-workflow/context/workspaces/grz/wave-1/worktree/sprints/sprint-1/3-prps/prp-01-scaffold.md",
+    "completed_at": "2026-04-17T23:30:00Z"
   },
   {
     "id": "F-006",
@@ -119,7 +120,7 @@
     "id": "F-007",
     "name": "Schema DB: users, sessions, consent, audit_logs",
     "description": "Implementar em packages/db/src/schema.ts as tabelas users (id uuid PK, google_sub unique, email, name, picture_url, created_at, last_login_at, deleted_at), sessions (id, user_id FK, expires_at), consent_records (user_id, version, accepted_at, ip, user_agent), audit_logs (user_id, action enum, details jsonb, created_at). Enum audit_action com todos os valores. FK cascade. Seguir PRP-02 F-DB-01.",
-    "status": "blocked",
+    "status": "pending",
     "priority": 3,
     "agent": "coder",
     "task": "vibe-code",
@@ -178,7 +179,7 @@
     "id": "F-010",
     "name": "Cripto AES-256-GCM para tokens",
     "description": "Implementar packages/db/src/crypto.ts com funcoes encrypt(plaintext: string): string e decrypt(ciphertext: string): string. AES-256-GCM, chave via ENC_KEY (32 bytes base64), formato <iv_b64>.<authTag_b64>.<ciphertext_b64>. Chave invalida lanca erro na inicializacao. Seguir PRP-02 F-DB-04.",
-    "status": "blocked",
+    "status": "pending",
     "priority": 3,
     "agent": "coder",
     "task": "vibe-code",
